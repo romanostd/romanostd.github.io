@@ -1,16 +1,16 @@
-import { Component, DOCUMENT, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, DOCUMENT, computed, effect, inject, input } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { Building } from '../building/building';
-import { CONTACT_EMAIL, Content, DISCOUNT_SNIPPET, Lang, LINKS } from '../content/content';
+import { CONTACT_EMAIL, Content, Lang, LINKS } from '../content/content';
 import { en } from '../content/en';
 import { pt } from '../content/pt';
+import { Scene } from '../scene/scene';
 
 const CONTENT: Record<Lang, Content> = { en, pt };
 
 @Component({
   selector: 'app-home',
-  imports: [Building, RouterLink],
+  imports: [RouterLink, Scene],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -20,10 +20,8 @@ export class Home {
 
   protected readonly links = LINKS;
   protected readonly email = CONTACT_EMAIL;
-  protected readonly snippet = DISCOUNT_SNIPPET;
   protected readonly t = computed(() => CONTENT[this.lang()]);
   protected readonly path = computed(() => (this.lang() === 'pt' ? '/pt/' : '/'));
-  protected readonly current = signal<string | null>(null);
 
   private readonly document = inject(DOCUMENT);
   private readonly title = inject(Title);

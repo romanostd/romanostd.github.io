@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Content, Lang } from '../content/content';
@@ -40,17 +41,16 @@ describe('Home', () => {
   it('points every in-page link to an element that exists', async () => {
     const { page } = await render('pt');
     const links = [...page.querySelectorAll('a[href*="#"]')];
-    expect(links.length).toBeGreaterThan(10);
+    expect(links.length).toBe(5 + pt.hero.scene.length); // skip link, four in the menu, one per block
     for (const link of links) {
       const id = link.getAttribute('href')!.split('#')[1];
       expect(page.querySelector(`[id="${id}"]`), id).not.toBeNull();
     }
   });
 
-  it('marks the role whose floor was chosen', async () => {
-    const { fixture, page } = await render('en');
-    page.querySelector('a.floor')!.dispatchEvent(new Event('click', { cancelable: true }));
-    await fixture.whenStable();
-    expect(page.querySelector('li.current')?.id).toBe('simplifica');
+  it('has a drawing for every case and project', () => {
+    for (const item of [...en.cases.items, ...en.projects.items]) {
+      expect(existsSync(`public/cases/${item.id}.svg`), item.id).toBe(true);
+    }
   });
 });

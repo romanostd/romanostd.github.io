@@ -1,8 +1,18 @@
 export type Lang = 'en' | 'pt';
 
-export interface Result {
+/** A case with its drawing in public/cases/<id>.svg. */
+export interface Case {
+  id: string;
   title: string;
   text: string;
+  stack?: string;
+  alt: string;
+}
+
+export interface Project extends Case {
+  stack: string;
+  code: string;
+  demo?: string;
 }
 
 export interface Role {
@@ -11,35 +21,27 @@ export interface Role {
   title: string;
   company: string;
   text: string;
-  /** Short text shown next to the floor in the drawing. */
-  floor: { year: string; label: string };
 }
 
-export interface Project {
-  name: string;
-  text: string;
-  stack: string;
-  url: string;
-  image?: { src: string; alt: string; width: number; height: number };
+/** A clickable block of the scene on the first screen. */
+export interface SceneLink {
+  block: 'erp' | 'bim' | 'crm' | 'agents' | 'store';
+  target: string;
+  label: string;
 }
 
 export interface Content {
   meta: { title: string; description: string };
   skip: string;
-  nav: { results: string; career: string; code: string; contact: string };
+  nav: { cases: string; projects: string; career: string; contact: string };
   otherLang: { label: string; path: string; lang: Lang };
-  hero: { title: string; text: string; drawing: string };
-  results: { heading: string; items: Result[] };
+  hero: { title: string; text: string; scene: SceneLink[] };
+  cases: { heading: string; items: Case[] };
+  projects: { heading: string; items: Project[]; code: string; demo: string };
   career: { heading: string; roles: Role[]; educationHeading: string; education: string[] };
-  code: {
-    heading: string;
-    featured: Project & { snippetCaption: string };
-    projects: Project[];
-    open: string;
-  };
   skills: { heading: string; groups: { name: string; items: string }[] };
   contact: { heading: string; text: string; message: string; email: string };
-  footer: string;
+  footer: { name: string; source: string };
 }
 
 export const LINKS = {
@@ -52,21 +54,3 @@ export const LINKS = {
 
 /** Optional. Fill in an address to show an email link in the contact section. */
 export const CONTACT_EMAIL: string = '';
-
-/** Taken from QuantityDiscountPolicy.cs in the Sales API repository. */
-export const DISCOUNT_SNIPPET = `public static decimal Calculate(int quantity)
-{
-    if (quantity < 1)
-        throw new DomainException("Quantity must be at least 1");
-
-    if (quantity > MaxQuantity)
-        throw new DomainException($"It is not possible to sell more than {MaxQuantity} identical items");
-
-    if (quantity >= QuantityForTwentyPercent)
-        return TwentyPercent;
-
-    if (quantity >= MinQuantityForDiscount)
-        return TenPercent;
-
-    return 0m;
-}`;
