@@ -1,0 +1,78 @@
+:host { display: block; }
+.wrap { max-width: 1160px; margin-inline: auto; padding-inline: 28px; }
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; }
+h3 { font-size: 1.3125rem; line-height: 1.3; }
+.skip { position: absolute; left: 12px; top: -60px; padding: 10px 16px; background: var(--amber); color: var(--ink); z-index: 1; }
+.skip:focus { top: 12px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+.button { padding: 12px 20px; background: var(--amber); color: var(--ink); font-weight: 600; text-decoration: none; }
+.button:hover { background: #ffc981; }
+
+.top, footer { background: var(--ink); color: #cfe6f1; }
+.top a:not(.button), footer a:not(.button) { color: #fff; }
+
+.bar { display: flex; align-items: center; gap: 28px; padding-block: 20px; }
+.bar nav { display: flex; gap: 26px; margin-left: auto; }
+.bar a { text-decoration: none; padding-block: 8px; }
+.bar a:hover { text-decoration: underline; }
+.bar .brand { display: flex; align-items: center; gap: 12px; font: 700 1.125rem var(--display); }
+.bar .lang { padding-left: 26px; border-left: 1px solid #3f7896; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 24px 64px; }
+.intro { display: grid; gap: 28px; }
+.intro p { font-size: 1.25rem; max-width: 34em; }
+h1 { font-size: clamp(2.375rem, 5.2vw, 4rem); line-height: 1.05; letter-spacing: -0.03em; color: #fff; }
+
+.results { padding-block: 88px; }
+.results h2 { margin-bottom: 36px; }
+.results h3 { font-size: 1.5rem; }
+.results article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px 48px; padding-block: 26px; border-top: 1px solid var(--line); }
+
+.career { background: var(--sheet); padding-block: 88px; }
+.career ol { list-style: none; margin: 40px 0 0; padding: 0; }
+.career ol li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 4px 32px; padding: 20px 20px 20px 24px; border-left: 6px solid #9dbccb; border-bottom: 1px solid var(--line); transition: background 0.2s; }
+.career ol li.current { background: #fff; border-left-color: var(--amber); }
+.career ol p { max-width: 62ch; }
+.period, .company, .stack, figcaption { font-weight: 500; color: var(--steel); }
+.education { margin-top: 44px; }
+.education ul { margin: 10px 0 0; padding-left: 1.2em; }
+
+.code { padding-block: 88px; }
+.code h2 { margin-bottom: 40px; }
+.code article { display: flex; flex-direction: column; align-items: start; gap: 10px; }
+.code .featured { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px 48px; }
+.featured h3 { font-size: 1.75rem; }
+.featured > div { display: grid; gap: 12px; }
+.featured > div a { justify-self: start; }
+figure { margin: 0; min-width: 0; width: 100%; }
+pre { margin: 0; padding: 22px 24px; background: var(--ink); color: #d9ecf5; font: 0.9375rem/1.55 ui-monospace, 'Cascadia Code', Consolas, monospace; white-space: pre-wrap; }
+figcaption { margin-top: 10px; }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; margin-top: 64px; }
+.projects img { width: 100%; height: auto; border: 1px solid var(--line); margin-bottom: 8px; }
+.projects .plain { padding-top: 24px; border-top: 6px solid var(--amber); }
+
+.skills { padding-bottom: 96px; }
+.skills dl { margin: 32px 0 0; }
+.skills dl div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 32px; padding-block: 12px; border-top: 1px solid var(--line); }
+dt { font-weight: 600; }
+dd { margin: 0; }
+
+footer { padding-block: 72px 40px; }
+footer h2 { color: #fff; margin-bottom: 10px; }
+footer .actions { margin-top: 28px; }
+.sign { margin-top: 64px; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  app-building { max-width: 520px; }
+  .results article, .code .featured { grid-template-columns: minmax(0, 1fr); }
+  .projects { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+}
+@media (max-width: 680px) {
+  .wrap { padding-inline: 20px; }
+  .bar { flex-wrap: wrap; gap: 4px 20px; }
+  .bar nav { order: 1; width: 100%; margin: 0; justify-content: space-between; gap: 12px; }
+  .bar .lang { margin-left: auto; padding-left: 0; border: 0; }
+  .career ol li, .skills dl div { grid-template-columns: minmax(0, 1fr); }
+  .results, .career, .code { padding-block: 64px; }
+}

@@ -1,0 +1,21 @@
+<svg viewBox="20 8 560 640" role="group" [attr.aria-label]="label()">
+  @for (floor of floors(); track floor.role.id) {
+    <a
+      class="floor"
+      [class.latest]="floor.latest"
+      [attr.href]="path() + '#' + floor.role.id"
+      [attr.aria-label]="floor.role.title + ', ' + floor.role.company + ', ' + floor.role.period"
+      (click)="chosen.emit(floor.role.id)"
+    >
+      <path class="back" [attr.d]="floor.back" />
+      <path class="slab" [attr.d]="floor.slab" />
+      <path class="front" [attr.d]="floor.front" />
+      <rect class="hit" [attr.x]="floor.textX - 42" [attr.y]="floor.textY - 36" width="290" height="60" />
+      <path class="leader" [attr.d]="floor.leader" />
+      <text [attr.x]="floor.textX" [attr.y]="floor.textY">
+        <tspan class="year">{{ floor.role.floor.year }}</tspan>
+        <tspan dx="8">{{ floor.role.floor.label }}</tspan>
+      </text>
+    </a>
+  }
+</svg>

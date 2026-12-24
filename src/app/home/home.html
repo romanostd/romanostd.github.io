@@ -1,0 +1,145 @@
+<a class="skip" [attr.href]="path() + '#content'">{{ t().skip }}</a>
+
+<div class="top">
+  <header class="wrap bar">
+    <a class="brand" [attr.href]="path()">
+      <img src="logo.png" alt="" width="36" height="36" />
+      Romano Stedile
+    </a>
+    <nav>
+      <a [attr.href]="path() + '#results'">{{ t().nav.results }}</a>
+      <a [attr.href]="path() + '#career'">{{ t().nav.career }}</a>
+      <a [attr.href]="path() + '#code'">{{ t().nav.code }}</a>
+      <a [attr.href]="path() + '#contact'">{{ t().nav.contact }}</a>
+    </nav>
+    <a
+      class="lang"
+      [routerLink]="t().otherLang.path"
+      [attr.hreflang]="t().otherLang.lang"
+      [attr.lang]="t().otherLang.lang"
+      >{{ t().otherLang.label }}</a
+    >
+  </header>
+
+  <section class="wrap hero">
+    <div class="intro">
+      <h1>{{ t().hero.title }}</h1>
+      <p>{{ t().hero.text }}</p>
+      <div class="actions">
+        <a class="button" [href]="links.linkedin">{{ t().contact.message }}</a>
+        <a [href]="links.github">GitHub</a>
+      </div>
+    </div>
+    <app-building
+      [roles]="t().career.roles"
+      [path]="path()"
+      [label]="t().hero.drawing"
+      (chosen)="current.set($event)"
+    />
+  </section>
+</div>
+
+<main id="content">
+  <section id="results" class="wrap results">
+    <h2>{{ t().results.heading }}</h2>
+    @for (item of t().results.items; track item.title) {
+      <article>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+      </article>
+    }
+  </section>
+
+  <section id="career" class="career">
+    <div class="wrap">
+      <h2>{{ t().career.heading }}</h2>
+      <ol>
+        @for (role of t().career.roles; track role.id) {
+          <li [id]="role.id" [class.current]="current() === role.id">
+            <p class="period">{{ role.period }}</p>
+            <div>
+              <h3>{{ role.title }}</h3>
+              <p class="company">{{ role.company }}</p>
+              <p>{{ role.text }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+      <div class="education">
+        <h3>{{ t().career.educationHeading }}</h3>
+        <ul>
+          @for (item of t().career.education; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="code" class="wrap code">
+    <h2>{{ t().code.heading }}</h2>
+
+    <article class="featured">
+      <div>
+        <h3>{{ t().code.featured.name }}</h3>
+        <p>{{ t().code.featured.text }}</p>
+        <p class="stack">{{ t().code.featured.stack }}</p>
+        <a [href]="t().code.featured.url" [attr.aria-label]="t().code.open + ': ' + t().code.featured.name">{{
+          t().code.open
+        }}</a>
+      </div>
+      <figure>
+        <pre tabindex="0"><code>{{ snippet }}</code></pre>
+        <figcaption>{{ t().code.featured.snippetCaption }}</figcaption>
+      </figure>
+    </article>
+
+    <div class="projects">
+      @for (project of t().code.projects; track project.url) {
+        <article [class.plain]="!project.image">
+          @if (project.image; as image) {
+            <img
+              [src]="image.src"
+              [alt]="image.alt"
+              [attr.width]="image.width"
+              [attr.height]="image.height"
+              loading="lazy"
+            />
+          }
+          <h3>{{ project.name }}</h3>
+          <p>{{ project.text }}</p>
+          <p class="stack">{{ project.stack }}</p>
+          <a [href]="project.url" [attr.aria-label]="t().code.open + ': ' + project.name">{{ t().code.open }}</a>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="wrap skills">
+    <h2>{{ t().skills.heading }}</h2>
+    <dl>
+      @for (group of t().skills.groups; track group.name) {
+        <div>
+          <dt>{{ group.name }}</dt>
+          <dd>{{ group.items }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>{{ t().contact.heading }}</h2>
+    <p>{{ t().contact.text }}</p>
+    <div class="actions">
+      <a class="button" [href]="links.linkedin">{{ t().contact.message }}</a>
+      @if (email) {
+        <a [href]="'mailto:' + email">{{ t().contact.email }}</a>
+      }
+      <a [href]="links.whatsapp">WhatsApp</a>
+      <a [href]="links.github">GitHub</a>
+    </div>
+    <p class="sign">{{ t().footer }}</p>
+  </div>
+</footer>
