@@ -25,12 +25,19 @@ export interface Role {
   text: string;
 }
 
+/** A clickable block of the scene on the first screen. */
+export interface SceneLink {
+  block: 'erp' | 'bim' | 'crm' | 'agents' | 'store';
+  target: string;
+  label: string;
+}
+
 export interface Content {
   meta: { title: string; description: string };
   skip: string;
   nav: { strengths: string; projects: string; career: string; contact: string };
   otherLang: { label: string; path: string; lang: Lang };
-  hero: { title: string; text: string };
+  hero: { title: string; text: string; scene: SceneLink[] };
   strengths: { heading: string; items: Strength[] };
   projects: { heading: string; items: Project[]; code: string; demo: string };
   career: { heading: string; roles: Role[]; educationHeading: string; education: string[] };

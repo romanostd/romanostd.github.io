@@ -4,12 +4,13 @@ import { RouterLink } from '@angular/router';
 import { CONTACT_EMAIL, Content, Lang, LINKS } from '../content/content';
 import { en } from '../content/en';
 import { pt } from '../content/pt';
+import { Scene } from '../scene/scene';
 
 const CONTENT: Record<Lang, Content> = { en, pt };
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, Scene],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -41,7 +42,7 @@ export class Home {
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: url });
-    this.meta.updateTag({ property: 'og:image', content: `${LINKS.site}/og.jpg` });
+    this.meta.updateTag({ property: 'og:image', content: `${LINKS.site}/og.png` });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
 
     this.setLink('canonical', url);

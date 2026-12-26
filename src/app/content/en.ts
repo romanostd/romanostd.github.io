@@ -12,6 +12,13 @@ export const en: Content = {
   hero: {
     title: 'I make complicated business systems simple to use.',
     text: 'I am Romano Stedile, a senior full stack engineer and squad leader. For more than 6 years I have built ERP, CRM and web applications with .NET and Angular, and today I bring AI agents into development.',
+    scene: [
+      { block: 'erp', target: 'full-stack', label: 'ERP' },
+      { block: 'bim', target: 'full-stack', label: 'BIM and 3D' },
+      { block: 'crm', target: 'iso', label: 'CRM' },
+      { block: 'agents', target: 'strengths', label: 'AI' },
+      { block: 'store', target: 'store', label: 'E-commerce' },
+    ],
   },
   strengths: {
     heading: 'What I do for a team',

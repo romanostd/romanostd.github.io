@@ -1,7 +1,6 @@
 <a class="skip" [attr.href]="path() + '#content'">{{ t().skip }}</a>
 
 <div class="top">
-  <img class="art" src="hero.webp" alt="" width="1660" height="792" fetchpriority="high" />
   <header class="wrap bar">
     <a class="brand" [attr.href]="path()">
       <img src="logo.svg" alt="" width="40" height="40" />
@@ -31,6 +30,7 @@
         <a [href]="links.github">GitHub</a>
       </div>
     </div>
+    <app-scene [links]="t().hero.scene" [path]="path()" />
   </section>
 </div>
 
