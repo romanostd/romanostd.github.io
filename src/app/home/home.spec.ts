@@ -41,16 +41,16 @@ describe('Home', () => {
   it('points every in-page link to an element that exists', async () => {
     const { page } = await render('pt');
     const links = [...page.querySelectorAll('a[href*="#"]')];
-    expect(links.length).toBe(5 + pt.hero.scene.length); // skip link, four in the menu, one per block
+    expect(links.length).toBe(5); // skip link and four in the menu
     for (const link of links) {
       const id = link.getAttribute('href')!.split('#')[1];
       expect(page.querySelector(`[id="${id}"]`), id).not.toBeNull();
     }
   });
 
-  it('has a drawing for every case and project', () => {
-    for (const item of [...en.cases.items, ...en.projects.items]) {
-      expect(existsSync(`public/cases/${item.id}.svg`), item.id).toBe(true);
+  it('has an image for every project', () => {
+    for (const item of en.projects.items) {
+      expect(existsSync(`public/projects/${item.image}`), item.id).toBe(true);
     }
   });
 });

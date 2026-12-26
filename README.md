@@ -4,8 +4,6 @@ Live at [romanostd.github.io](https://romanostd.github.io), in English and [Port
 
 Built with Angular 22. Both languages are prerendered to static HTML, so the content is there before any JavaScript runs.
 
-The drawings are SVGs written by code: `npm run draw` runs a small isometric kit (`tools/iso.mjs`) and saves every case cover, the scene on the first screen and the logo.
-
 ## Run it
 
 Needs Node 22.22.3 or later in the 22 line, or Node 24.15 or later.

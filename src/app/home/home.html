@@ -1,13 +1,14 @@
 <a class="skip" [attr.href]="path() + '#content'">{{ t().skip }}</a>
 
 <div class="top">
+  <img class="art" src="hero.webp" alt="" width="1660" height="792" fetchpriority="high" />
   <header class="wrap bar">
     <a class="brand" [attr.href]="path()">
       <img src="logo.svg" alt="" width="40" height="40" />
       Romano Stedile
     </a>
     <nav>
-      <a [attr.href]="path() + '#cases'">{{ t().nav.cases }}</a>
+      <a [attr.href]="path() + '#strengths'">{{ t().nav.strengths }}</a>
       <a [attr.href]="path() + '#projects'">{{ t().nav.projects }}</a>
       <a [attr.href]="path() + '#career'">{{ t().nav.career }}</a>
       <a [attr.href]="path() + '#contact'">{{ t().nav.contact }}</a>
@@ -30,27 +31,18 @@
         <a [href]="links.github">GitHub</a>
       </div>
     </div>
-    <app-scene [links]="t().hero.scene" [path]="path()" />
   </section>
 </div>
 
 <main id="content">
-  <section id="cases" class="wrap cases">
-    <h2>{{ t().cases.heading }}</h2>
-    <div class="grid">
-      @for (item of t().cases.items; track item.id; let first = $first) {
-        <article [id]="item.id" [class.lead]="first">
-          <img [src]="'cases/' + item.id + '.svg'" [alt]="item.alt" width="800" height="600" [attr.loading]="first ? null : 'lazy'" />
-          <div>
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.text }}</p>
-            @if (item.stack) {
-              <p class="stack">{{ item.stack }}</p>
-            }
-          </div>
-        </article>
-      }
-    </div>
+  <section id="strengths" class="wrap strengths">
+    <h2>{{ t().strengths.heading }}</h2>
+    @for (item of t().strengths.items; track item.title) {
+      <article>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+      </article>
+    }
   </section>
 
   <section id="projects" class="projects">
@@ -59,7 +51,7 @@
       <div class="grid">
         @for (item of t().projects.items; track item.id; let first = $first) {
           <article [id]="item.id" [class.lead]="first">
-            <img [src]="'cases/' + item.id + '.svg'" [alt]="item.alt" width="800" height="600" loading="lazy" />
+            <img [src]="'projects/' + item.image" [alt]="item.alt" [attr.width]="first ? 1344 : 64" [attr.height]="first ? 820 : 64" loading="lazy" />
             <div>
               <h3>{{ item.title }}</h3>
               <p>{{ item.text }}</p>

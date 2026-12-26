@@ -1,16 +1,18 @@
 export type Lang = 'en' | 'pt';
 
-/** A case with its drawing in public/cases/<id>.svg. */
-export interface Case {
+export interface Strength {
+  title: string;
+  text: string;
+}
+
+/** A project with its image in public/projects/<image>. */
+export interface Project {
   id: string;
   title: string;
   text: string;
-  stack?: string;
-  alt: string;
-}
-
-export interface Project extends Case {
   stack: string;
+  image: string;
+  alt: string;
   code: string;
   demo?: string;
 }
@@ -23,20 +25,13 @@ export interface Role {
   text: string;
 }
 
-/** A clickable block of the scene on the first screen. */
-export interface SceneLink {
-  block: 'erp' | 'bim' | 'crm' | 'agents' | 'store';
-  target: string;
-  label: string;
-}
-
 export interface Content {
   meta: { title: string; description: string };
   skip: string;
-  nav: { cases: string; projects: string; career: string; contact: string };
+  nav: { strengths: string; projects: string; career: string; contact: string };
   otherLang: { label: string; path: string; lang: Lang };
-  hero: { title: string; text: string; scene: SceneLink[] };
-  cases: { heading: string; items: Case[] };
+  hero: { title: string; text: string };
+  strengths: { heading: string; items: Strength[] };
   projects: { heading: string; items: Project[]; code: string; demo: string };
   career: { heading: string; roles: Role[]; educationHeading: string; education: string[] };
   skills: { heading: string; groups: { name: string; items: string }[] };
