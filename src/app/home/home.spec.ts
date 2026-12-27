@@ -49,7 +49,7 @@ describe('Home', () => {
   });
 
   it('has an image for every project', () => {
-    for (const item of [...en.projects.items, ...pt.projects.items]) {
+    for (const item of [en, pt].flatMap(({ projects }) => [...projects.items, ...projects.others.items])) {
       expect(existsSync(`public/projects/${item.image}`), item.id).toBe(true);
     }
   });

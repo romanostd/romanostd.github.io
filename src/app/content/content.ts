@@ -15,8 +15,6 @@ export interface Project {
   alt: string;
   code: string;
   demo?: string;
-  /** The image is a real screen, shown large. */
-  wide?: boolean;
   /** What makes the project worth reading as a case. */
   points?: { title: string; text: string }[];
 }
@@ -43,7 +41,7 @@ export interface Content {
   otherLang: { label: string; path: string; lang: Lang };
   hero: { title: string; text: string; scene: SceneLink[] };
   strengths: { heading: string; items: Strength[] };
-  projects: { heading: string; items: Project[]; code: string; demo: string };
+  projects: { heading: string; items: Project[]; others: { heading: string; items: Project[] }; code: string; demo: string };
   career: { heading: string; roles: Role[]; educationHeading: string; education: string[] };
   skills: { heading: string; groups: { name: string; items: string }[] };
   contact: { heading: string; text: string; message: string; email: string };
