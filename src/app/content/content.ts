@@ -15,6 +15,10 @@ export interface Project {
   alt: string;
   code: string;
   demo?: string;
+  /** The image is a real screen, shown large. */
+  wide?: boolean;
+  /** What makes the project worth reading as a case. */
+  points?: { title: string; text: string }[];
 }
 
 export interface Role {

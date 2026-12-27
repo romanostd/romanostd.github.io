@@ -11,10 +11,10 @@ export const en: Content = {
   otherLang: { label: 'Português', path: '/pt', lang: 'pt' },
   hero: {
     title: 'I make complicated business systems simple to use.',
-    text: 'I am Romano Stedile, a senior full stack engineer and squad leader. For more than 6 years I have built ERP, CRM and web applications with .NET and Angular, and today I bring AI agents into development.',
+    text: 'I am Romano Stedile, a senior full stack engineer and squad leader. For more than 7 years I have built ERP, CRM and web applications with .NET and Angular, and today I bring AI agents into development.',
     scene: [
       { block: 'erp', target: 'full-stack', label: 'ERP' },
-      { block: 'bim', target: 'full-stack', label: 'BIM and 3D' },
+      { block: 'bim', target: 'volumetra', label: 'BIM and 3D' },
       { block: 'crm', target: 'iso', label: 'CRM' },
       { block: 'agents', target: 'strengths', label: 'AI' },
       { block: 'store', target: 'store', label: 'E-commerce' },
@@ -41,6 +41,35 @@ export const en: Content = {
     heading: 'Projects',
     items: [
       {
+        id: 'volumetra',
+        title: 'Volumetra',
+        text: 'Click a wall in 3D and see how much it measures and how much it costs. It opens building models in the browser, checks the measurements that came in the file and puts the budget together. It is my most recent project.',
+        stack: '.NET 11, C#, PostgreSQL, Angular 22, Three.js, OpenTelemetry, Docker, Playwright, GitHub Actions',
+        image: 'volumetra-en.webp',
+        alt: 'Volumetra with the roof of a house selected in 3D and its material and cost beside it',
+        code: 'https://github.com/romanostd/volumetra',
+        demo: 'https://romanostd.github.io/volumetra/',
+        wide: true,
+        points: [
+          {
+            title: 'Wrong measurements stay out',
+            text: 'The files bring repeated and even impossible values. The system compares each one with the size of the piece, rejects what does not match and shows why.',
+          },
+          {
+            title: 'A crash does not lose an upload',
+            text: 'The file and the request are saved together, and the queue lives in Postgres itself. If the API goes down while reading, the next instance starts again on its own.',
+          },
+          {
+            title: 'Light 3D, even without a graphics card',
+            text: 'The scene is drawn again only when something changes. In that setup, the response to a click on the sample building went from 412 ms to 14 ms.',
+          },
+          {
+            title: 'Clear boundaries between the parts',
+            text: 'A modular monolith where a test blocks dependencies outside the design. Every important decision is on record, with the options that were ruled out.',
+          },
+        ],
+      },
+      {
         id: 'orbita',
         title: 'Órbita',
         text: 'One app to look after diet, money, tasks and workouts. The demo opens with sample data, so you can just go in and try it.',
@@ -49,6 +78,7 @@ export const en: Content = {
         alt: 'Órbita home screen, with the diet, finance, tasks and workout modules',
         code: 'https://github.com/romanostd/orbita',
         demo: 'https://romanostd.github.io/orbita/',
+        wide: true,
       },
       {
         id: 'sales',

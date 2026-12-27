@@ -49,9 +49,9 @@
     <div class="wrap">
       <h2>{{ t().projects.heading }}</h2>
       <div class="grid">
-        @for (item of t().projects.items; track item.id; let first = $first) {
-          <article [id]="item.id" [class.lead]="first">
-            <img [src]="'projects/' + item.image" [alt]="item.alt" [attr.width]="first ? 1344 : 64" [attr.height]="first ? 820 : 64" loading="lazy" />
+        @for (item of t().projects.items; track item.id) {
+          <article [id]="item.id" [class.lead]="item.wide">
+            <img [src]="'projects/' + item.image" [alt]="item.alt" [attr.width]="item.wide ? 1344 : 64" [attr.height]="item.wide ? 820 : 64" loading="lazy" />
             <div>
               <h3>{{ item.title }}</h3>
               <p>{{ item.text }}</p>
@@ -63,6 +63,16 @@
                 <a [href]="item.code" [attr.aria-label]="t().projects.code + ': ' + item.title">{{ t().projects.code }}</a>
               </p>
             </div>
+            @if (item.points) {
+              <dl class="points">
+                @for (point of item.points; track point.title) {
+                  <div>
+                    <dt>{{ point.title }}</dt>
+                    <dd>{{ point.text }}</dd>
+                  </div>
+                }
+              </dl>
+            }
           </article>
         }
       </div>
